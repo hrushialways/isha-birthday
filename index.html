@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+<title>For Isha ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:url('background.jpg') no-repeat center center fixed;
+background-size:cover;
+min-height:100vh;
+color:#000;
+overflow-x:hidden;
+-webkit-overflow-scrolling: touch;
+}
+
+/* 📱 MOBILE PERFECT FIX - IPHONE COMPATIBLE */
+@media (max-width:768px){
+body{
+background:url('background.jpg') no-repeat center center fixed;
+background-size:cover;
+min-height:100vh;
+background-attachment:fixed;
+}
+
+.section{
+padding:20px 15px;
+-webkit-overflow-scrolling: touch;
+}
+
+h1{font-size:24px; line-height:1.3;}
+h2{font-size:20px;}
+p{font-size:17px;}
+
+button{
+font-size:17px;
+padding:14px 26px;
+}
+
+img{
+width:92%;
+max-width:320px;
+height:auto;
+object-fit:cover;
+}
+
+#letterBox{
+width:92%;
+max-width:420px;
+font-size:17px;
+line-height:1.7;
+padding:22px;
+}
+
+audio{
+width:90%;
+}
+
+.progress-bar {
+    width: 80% !important;
+}
+
+.music-toggle {
+    width: auto !important;
+    padding: 8px 12px !important;
+    font-size: 12px !important;
+}
+
+#video {
+    width: 280px !important;
+    height: 210px !important;
+}
+}
+
+/* iPhone specific fixes */
+@supports (-webkit-touch-callout: none) {
+    .section {
+        height: -webkit-fill-available;
+    }
+    body {
+        min-height: -webkit-fill-available;
+    }
+    button, .yesBtn, .noBtn {
+        cursor: pointer;
+        touch-action: manipulation;
+    }
+}
+
+/* LOADER */
+#loader{
+position:fixed;width:100%;height:100%;
+background:black;color:white;
+display:flex;justify-content:center;align-items:center;
+z-index:1000;
+font-weight:bold;
+}
+
+/* INTRO */
+#intro{
+position:fixed;width:100%;height:100%;
+display:flex;justify-content:center;align-items:center;
+background:black;color:white;
+opacity:0;transition:1s;z-index:999;
+font-weight:bold;
+font-size:28px;
+text-align:center;
+}
+#intro.show{opacity:1;}
+
+/* SECTION */
+.section{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+overflow-y:auto;
+opacity: 0;
+transform: scale(0.95);
+transition: all 0.5s ease;
+}
+
+.active{
+display:flex;
+opacity:1;
+transform: scale(1);
+}
+
+/* ========== ALL TEXT IS BLACK & BOLD ========== */
+h1, h2, p, button, #caption, #qText, .section p, .section h1, .section h2, 
+#letter, #letterBox p, span, .yesBtn, .noBtn, .section button {
+    font-weight: 900 !important;
+    color: #000000 !important;
+    text-shadow: none !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    animation: none !important;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 900 !important;
+    color: #000000 !important;
+    letter-spacing: 1px;
+    margin: 15px 0;
+}
+
+h2 {
+    font-size: 26px;
+    font-weight: 900 !important;
+    color: #000000 !important;
+    margin: 15px 0;
+}
+
+/* White background boxes */
+#caption, #qText, #letter, #letterBox p, .section p:not(button p) {
+    background: rgba(255, 255, 255, 0.92) !important;
+    padding: 12px 20px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+    display: inline-block !important;
+    max-width: 90% !important;
+    margin: 12px auto !important;
+    font-weight: 900 !important;
+    color: #000000 !important;
+    border: 1px solid rgba(0,0,0,0.05) !important;
+    backdrop-filter: blur(2px);
+}
+
+/* BUTTONS - iPhone optimized */
+button, .yesBtn, .noBtn, .section button {
+    background: #ff69b4 !important;
+    color: #000000 !important;
+    font-weight: 900 !important;
+    border: none !important;
+    padding: 14px 28px;
+    margin: 10px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.2s;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    display: inline-block;
+    -webkit-appearance: none;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:hover {
+    background: #ff85c1 !important;
+}
+
+/* Images */
+img {
+    width: 90%;
+    max-width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    margin: 15px 0;
+    background: white;
+    padding: 4px;
+}
+
+/* Letter box */
+#letterBox {
+    width: 90%;
+    max-width: 400px;
+    background: transparent;
+    padding: 0;
+    border-radius: 0;
+    max-height: 80vh;
+    overflow: auto;
+}
+
+#curtain #letterBox {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1001;
+    background: transparent;
+    width: 85%;
+    max-width: 450px;
+    max-height: 70vh;
+    overflow: auto;
+    border-radius: 28px;
+    padding: 5px;
+}
+
+#curtain #letterBox p {
+    background: rgba(255, 255, 255, 0.98) !important;
+    padding: 25px !important;
+    border-radius: 28px !important;
+    color: #000 !important;
+}
+
+/* CURTAIN */
+#curtain {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    display: none;
+    z-index: 1000;
+}
+.panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: #8b0000;
+    transition: 2s;
+}
+.left { left: 0; }
+.right { right: 0; }
+.open .left { transform: translateX(-100%); }
+.open .right { transform: translateX(100%); }
+
+/* Audio */
+audio {
+    margin: 15px 0;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.7);
+    padding: 5px;
+}
+
+#loader, #intro, #loader p, #intro p {
+    color: white !important;
+    background: black !important;
+}
+
+.heart, .star-element, .sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: floatUp 5s linear infinite;
+    font-size: 20px;
+}
+
+.star-element {
+    color: gold;
+    animation-duration: 4s;
+}
+
+.sparkle {
+    color: #ff69b4;
+    font-size: 12px;
+    animation-duration: 3s;
+}
+
+@keyframes floatUp {
+    from {transform: translateY(100vh) rotate(0deg);}
+    to {transform: translateY(-10vh) rotate(360deg);}
+}
+
+#ringBox{
+    font-size:60px;
+    animation: ringFloat 2s infinite ease-in-out;
+}
+
+@keyframes ringFloat{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+#fireworks{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    display:none;
+}
+
+#timeTogether{
+    font-size:18px;
+    font-weight:900;
+    background: rgba(255,255,255,0.95);
+    padding:12px 20px;
+    border-radius:25px;
+    margin-top:10px;
+}
+
+/* Music Toggle Button */
+.music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #ff69b4 !important;
+    color: white !important;
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-size: 14px;
+    z-index: 1000;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    -webkit-appearance: none;
+    touch-action: manipulation;
+}
+
+/* Progress Bar */
+.progress-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: rgba(255,255,255,0.5);
+    z-index: 1000;
+}
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: #ff69b4;
+    transition: width 0.3s ease;
+}
+
+/* Secret Click Area */
+.secret-area {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: 80px;
+    height: 80px;
+    z-index: 999;
+    cursor: pointer;
+    opacity: 0;
+}
+
+/* Customizable Message */
+.message-input-area {
+    width: 90%;
+    max-width: 400px;
+    margin: 15px auto;
+}
+.message-input-area textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 20px;
+    border: 2px solid #ff69b4;
+    font-family: inherit;
+    resize: vertical;
+    -webkit-appearance: none;
+}
+.saved-message {
+    background: rgba(255,255,255,0.95);
+    padding: 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+    display: none;
+}
+
+/* Love Certificate */
+.love-certificate {
+    background: linear-gradient(135deg, #fff9c4, #fff176);
+    padding: 25px;
+    border-radius: 20px;
+    margin: 15px auto;
+    max-width: 90%;
+    border: 5px solid gold;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.love-certificate h2 {
+    color: #c62828 !important;
+    margin: 0 0 10px 0;
+}
+.love-certificate .certificate-text {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: left;
+}
+.signature-line {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.signature-item {
+    text-align: center;
+    flex: 1;
+}
+.signature-item input {
+    border: none;
+    border-bottom: 2px solid #c62828;
+    background: transparent;
+    padding: 5px;
+    font-family: 'Poppins', cursive;
+    font-size: 16px;
+    text-align: center;
+}
+.signature-item canvas {
+    display: block;
+    margin: 5px auto;
+    border-bottom: 1px solid #c62828;
+}
+
+/* Share Button */
+.share-btn {
+    background: #25D366 !important;
+    margin-top: 10px;
+}
+.share-btn:hover {
+    background: #128C7E !important;
+}
+
+/* Confetti Canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10000;
+    display: none;
+}
+
+/* Open When Letters */
+.letters-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+.envelope {
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    width: 160px;
+    height: 120px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.envelope:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+.envelope:before {
+    content: "✉️";
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+.envelope span {
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+.envelope-message {
+    background: rgba(255,255,255,0.98);
+    padding: 20px;
+    border-radius: 20px;
+    max-width: 90%;
+    margin: 20px auto;
+    display: none;
+}
+
+/* Fortune Cookie */
+.fortune-cookie {
+    font-size: 100px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+.fortune-cookie:hover {
+    transform: scale(1.1);
+}
+.fortune-message {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px auto;
+    max-width: 80%;
+    display: none;
+}
+
+/* Love Meter Styles */
+.love-meter-container {
+    width: 80%;
+    max-width: 300px;
+    margin: 20px auto;
+}
+.love-meter-bar {
+    width: 100%;
+    height: 30px;
+    background: #ddd;
+    border-radius: 30px;
+    overflow: hidden;
+}
+.love-meter-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff69b4, #ff1493);
+    border-radius: 30px;
+    transition: width 2s ease;
+}
+.love-meter-value {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Zodiac Compatibility */
+.zodiac-card {
+    background: rgba(255,255,255,0.9);
+    padding: 15px;
+    border-radius: 20px;
+    margin: 15px;
+    text-align: center;
+}
+.zodiac-percent {
+    font-size: 36px;
+    font-weight: bold;
+    color: #ff69b4;
+}
+
+/* Promise Ring */
+.ring-area {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    border: 3px dashed #ff69b4;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.3);
+}
+.drag-ring {
+    font-size: 80px;
+    cursor: grab;
+}
+.drag-ring:active {
+    cursor: grabbing;
+}
+.finger-area {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 100px;
+    background: rgba(255,192,203,0.5);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+.certificate {
+    background: linear-gradient(135deg, #fff9c4, #fff176);
+    padding: 20px;
+    border-radius: 20px;
+    margin-top: 15px;
+    display: none;
+    border: 3px solid gold;
+}
+
+/* Star Rating */
+.star-rating {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 20px 0;
+}
+.star {
+    font-size: 40px;
+    cursor: pointer;
+    color: #ccc;
+    transition: transform 0.2s;
+}
+.star:hover {
+    transform: scale(1.2);
+}
+.star.active {
+    color: #ff69b4;
+}
+
+/* 404 Page Style */
+.error-404 {
+    text-align: center;
+    padding: 40px;
+}
+
+/* ========== PHOTO BOOTH STYLES ========== */
+#photoBooth {
+    position: relative;
+    display: inline-block;
+}
+#video {
+    width: 280px;
+    height: 210px;
+    border-radius: 20px;
+    background: #333;
+    margin: 10px;
+}
+.photo-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    border-radius: 20px;
+    box-shadow: 0 0 0 5px #ff69b4, 0 0 0 10px white;
+}
+#capturedPhoto {
+    width: 280px;
+    border-radius: 20px;
+    margin: 10px;
+    display: none;
+}
+
+/* ========== IMPROVED CANDLE STYLES ========== */
+.candle-container {
+    position: relative;
+    text-align: center;
+    min-height: 250px;
+}
+.candle {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+.candle-body {
+    font-size: 80px;
+}
+.flame {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    animation: candleFlicker 0.15s infinite alternate;
+}
+@keyframes candleFlicker {
+    0% { opacity: 1; transform: translateX(-50%) scale(1); }
+    100% { opacity: 0.6; transform: translateX(-50%) scale(0.9); }
+}
+.smoke {
+    position: absolute;
+    font-size: 30px;
+    pointer-events: none;
+    animation: smokeRise 1s ease-out forwards;
+}
+@keyframes smokeRise {
+    0% { opacity: 0; transform: translateY(0) scale(0.5); }
+    50% { opacity: 0.8; transform: translateY(-30px) scale(1); }
+    100% { opacity: 0; transform: translateY(-60px) scale(1.5); }
+}
+.birthday-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.popup-content {
+    background: linear-gradient(135deg, #ff69b4, #ff1493);
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+    max-width: 90%;
+    animation: popupBounce 0.5s ease;
+}
+.popup-content h1 {
+    color: white !important;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+.popup-content p {
+    color: white !important;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.popup-content button {
+    background: white !important;
+    color: #ff69b4 !important;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+@keyframes popupBounce {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* ========== REASONS TO LOVE YOU (INFINITE SCROLL) STYLES ========== */
+.reasons-container {
+    max-height: 400px;
+    overflow-y: auto;
+    width: 90%;
+    max-width: 400px;
+    background: rgba(255,255,255,0.92);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 15px auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+.reason-item {
+    padding: 12px;
+    margin: 8px 0;
+    background: white;
+    border-radius: 15px;
+    border-left: 5px solid #ff69b4;
+    text-align: left;
+    font-weight: 500;
+    animation: fadeInUp 0.3s ease;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.reason-item:hover {
+    transform: translateX(5px);
+    transition: transform 0.2s;
+}
+</style>
+</head>
+<body>
+
+<div id="loader">Wait darling… something is cooking for you ❤️</div>
+<div id="intro">With Love, From Hrushi 💌</div>
+
+<audio id="music" loop preload="auto">
+<source src="song.mp3">
+</audio>
+
+<!-- Music Toggle Button -->
+<button class="music-toggle" id="musicToggle">🔊 Music On</button>
+
+<!-- Progress Bar -->
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- Secret Click Area -->
+<div class="secret-area" id="secretArea"></div>
+
+<!-- Confetti Canvas -->
+<canvas id="confetti-canvas"></canvas>
+
+<div class="section active" id="p1">
+    <h1>Hey Isha 💖</h1>
+    <button onclick="startExperience()">Enter ❤️</button>
+</div>
+
+<div class="section" id="p2">
+    <h2>Our Memories 🥰</h2>
+    <p id="timeTogether"></p>
+    <img id="slide" src="photo1.jpg">
+    <p id="caption">The day everything started ❤️</p>
+    <button onclick="goToNext()">Next 😍</button>
+</div>
+
+<div class="section" id="p3">
+    <h2>Do you love me? 😏</h2>
+    <button class="yesBtn" onclick="nextWithHaptic(event)">Yes ❤️</button>
+    <button class="noBtn" id="no1">No 😜</button>
+</div>
+
+<div class="section" id="p4">
+    <h2>Still saying no? 😈</h2>
+    <button class="yesBtn" onclick="nextWithHaptic(event)">Yes ❤️</button>
+    <button class="noBtn" id="no2">No ❌</button>
+</div>
+
+<div class="section" id="p5">
+    <h2>Something I want to say 💌</h2>
+    <button onclick="nextWithHaptic(event)">Continue ❤️</button>
+</div>
+
+<div class="section" id="p6">
+    <h2>Wait… don't go yet ❤️</h2>
+</div>
+
+<div class="section" id="p7">
+    <h1>Happy Birthday Isha 🎂❤️</h1>
+    <audio id="voiceMsg" controls>
+        <source src="voice.mp3">
+    </audio>
+    <button onclick="nextWithHaptic(event)">Continue ➡️</button>
+</div>
+
+<div class="section" id="p8">
+    <h2>Will you be mine forever? 💍</h2>
+    <button class="yesBtn" onclick="nextWithHaptic(event)">Yes ❤️</button>
+    <button class="noBtn" id="noFinal">No 😈</button>
+</div>
+
+<div class="section" id="p9">
+    <h2 id="qText"></h2>
+    <button class="yesBtn" id="yesQ">Yes ❤️</button>
+    <button class="noBtn" id="noQ">No 😜</button>
+</div>
+
+<!-- ========== REASONS I LOVE YOU (INFINITE SCROLL) ========== -->
+<div class="section" id="p31">
+    <h2>💕 Reasons Why I Love You 💕</h2>
+    <div class="reasons-container" id="reasonsList"></div>
+    <p style="font-size: 14px; margin-top: 10px;">✨ Keep scrolling... there's always more! ✨</p>
+    <button onclick="nextWithHaptic(event)">Continue 💖</button>
+</div>
+
+<!-- OPEN WHEN LETTERS -->
+<div class="section" id="p22">
+    <h2>📬 Open When... 📬</h2>
+    <div class="letters-container">
+        <div class="envelope" data-message="My love, whenever you miss me, just close your eyes and remember that I'm always thinking of you. Every beat of my heart whispers your name. I miss you too, more than words can say. Until we're together again, know that you are my home. 💕">
+            <span>Open when you miss me</span>
+        </div>
+        <div class="envelope" data-message="Hey my sunshine ☀️ I know you're feeling down right now, but remember how amazing you are! You've gotten through every tough day before, and you'll get through this too. I believe in you. Now go look in the mirror and smile - because that smile is my favorite thing in the world. Sending you the biggest hug! 🤗❤️">
+            <span>Open when you're sad</span>
+        </div>
+        <div class="envelope" data-message="😂 Okay okay, here's a joke for you: Why did the scarecrow win an award? Because he was outstanding in his field! Get it? 😜 Okay that was terrible. Here's another: What did the fish say when it hit the wall? 'Dam!' Okay I'll stop now. But remember - your laugh is my favorite sound in the universe! I love you! 💕">
+            <span>Open when you need a laugh</span>
+        </div>
+        <div class="envelope" data-message="💍 My Dearest Isha, on our wedding day, I want you to know that this is the happiest day of my life. From the moment I met you, I knew you were the one. Today, I get to call you my wife, and I promise to love you, cherish you, and make you smile every single day for the rest of our lives. You are my everything, my forever, my home. I can't wait to grow old with you. I love you more than all the stars in the sky. 💖👰🤵">
+            <span>Open on our wedding day</span>
+        </div>
+    </div>
+    <div id="envelopeMessage" class="envelope-message"></div>
+    <button onclick="nextWithHaptic(event)">Continue 💕</button>
+</div>
+
+<!-- FORTUNE COOKIE -->
+<div class="section" id="p23">
+    <h2>🥠 Love Fortune Cookie 🥠</h2>
+    <div class="fortune-cookie" id="fortuneCookie">🥠</div>
+    <div id="fortuneMessage" class="fortune-message"></div>
+    <button onclick="nextWithHaptic(event)">Continue 💖</button>
+</div>
+
+<!-- LOVE METER & ZODIAC COMPATIBILITY -->
+<div class="section" id="p24">
+    <h2>How Much Does Hrushi Love Isha? 💗</h2>
+    <div class="love-meter-container">
+        <div class="love-meter-bar">
+            <div class="love-meter-fill" id="loveMeterFill"></div>
+        </div>
+        <div class="love-meter-value" id="loveMeterValue">0%</div>
+    </div>
+    <button id="showLoveBtn">Show Me! 💕</button>
+
+    <div class="zodiac-card">
+        <h3>✨ Zodiac Compatibility ✨</h3>
+        <p>Isha (Mesh / Aries ♈) ❤️ Hrushi (Vrushabh / Taurus ♉)</p>
+        <div class="zodiac-percent">100%</div>
+        <p>💫 Perfect Match - Made for Each Other! 💫</p>
+        <p style="font-size: 14px;">💖 Fire meets Earth - Passion meets Stability! 💖</p>
+    </div>
+    <button onclick="nextWithHaptic(event)">Continue 🌟</button>
+</div>
+
+<!-- DIGITAL PROMISE RING -->
+<div class="section" id="p25">
+    <h2>💎 Digital Promise Ring 💎</h2>
+    <div class="ring-area" id="ringArea">
+        <div class="drag-ring" id="dragRing" draggable="true">💍</div>
+        <div class="finger-area" id="fingerArea">🖐️</div>
+    </div>
+    <div id="certificate" class="certificate"></div>
+    <button onclick="nextWithHaptic(event)">Continue 💫</button>
+</div>
+
+<!-- CUSTOMIZABLE MESSAGE SECTION -->
+<div class="section" id="p26">
+    <h2>💌 A Message Just For You 💌</h2>
+    <div class="message-input-area">
+        <textarea id="userMessage" rows="4" placeholder="Write your thoughts here... Tell me how you feel... 💕"></textarea>
+        <button id="saveMessageBtn">Save My Message 💖</button>
+        <div id="savedMessageDisplay" class="saved-message"></div>
+    </div>
+    <button onclick="nextWithHaptic(event)">Continue 🌟</button>
+</div>
+
+<!-- LOVE CERTIFICATE SECTION -->
+<div class="section" id="p27">
+    <h2>💖 Certificate of Eternal Love 💖</h2>
+    <div class="love-certificate" id="loveCertificate">
+        <h2>📜 CERTIFICATE OF FOREVER LOVE 📜</h2>
+        <div class="certificate-text">
+            <p>This is to certify that <strong>Isha</strong> has completely and irrevocably captured the heart of <strong>Hrushi</strong> for all eternity.</p>
+            <p>I, Hrushi, hereby promise and swear upon everything I am and everything I hope to become:</p>
+            <p>✨ To stand by you through every storm and sunshine</p>
+            <p>✨ To hold your hand through every high and low</p>
+            <p>✨ To wipe your tears when you cry and make you laugh when you're sad</p>
+            <p>✨ To choose you again and again, every single day, for the rest of my life</p>
+            <p>✨ To never leave you alone, never give up on us, and always fight for our love</p>
+            <p>✨ To grow old with you and still look at you like the day we first met</p>
+            <p><strong>I WILL ALWAYS STAY WITH YOU. I WILL NEVER LEAVE YOU. YOU ARE MY FOREVER. ❤️</strong></p>
+        </div>
+        <div class="signature-line">
+            <div class="signature-item">
+                <p>Hrushi's Signature:</p>
+                <canvas id="hrushiSign" width="150" height="50" style="border-bottom: 1px solid #c62828;"></canvas>
+                <button id="clearHrushiSign" style="font-size: 10px; padding: 5px 10px;">Clear</button>
+            </div>
+            <div class="signature-item">
+                <p>Isha's Signature:</p>
+                <canvas id="ishaSign" width="150" height="50" style="border-bottom: 1px solid #c62828;"></canvas>
+                <button id="clearIshaSign" style="font-size: 10px; padding: 5px 10px;">Clear</button>
+                <p style="font-size: 12px;">✍️ Draw or type your signature</p>
+            </div>
+        </div>
+        <p style="margin-top: 15px;">📅 Date: <span id="certificateDate"></span></p>
+        <button id="confirmCertificateBtn">💕 Seal Our Promise Forever 💕</button>
+        <div id="certificateConfirmMessage" style="margin-top: 10px; font-weight: bold;"></div>
+    </div>
+    <button onclick="nextWithHaptic(event)">Continue 💖</button>
+</div>
+
+<!-- IMPROVED CANDLE BLOW SECTION - FULLY FIXED -->
+<div class="section" id="p28">
+    <h2>🕯️ Make a Wish! 🎂</h2>
+    <div class="candle-container">
+        <div class="candle" id="candle">
+            <span class="candle-body">🕯️</span>
+            <span class="flame" id="flame">🔥</span>
+        </div>
+        <p id="candleMessage" style="margin-top: 20px; font-weight: bold;">Click the candle or press the button to make a wish!</p>
+        <button id="blowBtn">💨 Blow the Candle 💨</button>
+    </div>
+    <button onclick="nextWithHaptic(event)" id="candleContinueBtn" style="display: none; margin-top: 20px;">Continue 💫</button>
+</div>
+
+<!-- Birthday Popup -->
+<div id="birthdayPopup" class="birthday-popup" style="display: none;">
+    <div class="popup-content">
+        <h1>🎉 HAPPY BIRTHDAY ISHUUUU! 🎉</h1>
+        <p>💖 Your wish has been granted! I love you forever! 💖</p>
+        <button onclick="closeBirthdayPopup()">🎂 Thank You! 🎂</button>
+    </div>
+</div>
+
+<!-- PHOTO BOOTH SECTION -->
+<div class="section" id="p29">
+    <h2>📸 Photo Booth Moment 📸</h2>
+    <div id="photoBooth">
+        <video id="video" autoplay playsinline></video>
+        <div class="photo-frame"></div>
+    </div>
+    <button id="takePhotoBtn">Take Photo 📷</button>
+    <canvas id="photoCanvas" style="display: none;"></canvas>
+    <img id="capturedPhoto" alt="Your beautiful photo">
+    <p id="photoMessage"></p>
+    <button onclick="nextWithHaptic(event)">Continue 💕</button>
+</div>
+
+<div class="section" id="p10">
+    <h1>You won my heart, Darling ❤️🏆</h1>
+    <button onclick="nextWithHaptic(event)">Continue 🎉</button>
+</div>
+
+<div class="section" id="p11">
+    <h1>Reveal My Heart 💌</h1>
+    <button onclick="openCurtain()">Open</button>
+    <div id="curtain">
+        <div class="panel left"></div>
+        <div class="panel right"></div>
+        <div id="letterBox">
+            <p id="letter"></p>
+            <button onclick="goToNext()" id="letterNext" style="display:none; margin-top:15px;">Continue ❤️</button>
+        </div>
+    </div>
+</div>
+
+<!-- STAR RATING -->
+<div class="section" id="p30">
+    <h2>Rate Your Experience ⭐</h2>
+    <div class="star-rating">
+        <span class="star" data-rating="1">★</span>
+        <span class="star" data-rating="2">★</span>
+        <span class="star" data-rating="3">★</span>
+        <span class="star" data-rating="4">★</span>
+        <span class="star" data-rating="5">★</span>
+    </div>
+    <p id="ratingMessage" style="margin-top: 10px;"></p>
+    <button id="shareResultBtn" class="share-btn" style="display: none;">📱 Share Our Love Story 📱</button>
+    <button onclick="nextWithHaptic(event)">Continue 💕</button>
+</div>
+
+<div class="section" id="p14">
+    <h1>One Last Thing… ❤️</h1>
+    <p>Will you stay with me forever?</p>
+    <div id="ringBox">💍</div>
+    <button class="yesBtn" onclick="finalYes()">Yes ❤️</button>
+    <button class="noBtn" id="finalNo">No 😈</button>
+    <canvas id="fireworks"></canvas>
+</div>
+
+<script>
+// CLEAR ALL LOCALSTORAGE DATA ON PAGE LOAD - FRESH START EVERY TIME
+localStorage.clear();
+
+let current = 1;
+let totalSections = 29;
+
+// Update progress bar
+function updateProgressBar() {
+    const progressBar = document.getElementById('progressBar');
+    if (progressBar) {
+        const progress = (current / totalSections) * 100;
+        progressBar.style.width = progress + '%';
+    }
+}
+
+// Haptic feedback function (works on iPhone)
+function vibrate() {
+    if (navigator.vibrate) {
+        navigator.vibrate(50);
+    }
+}
+
+// Fixed nextWithHaptic for iPhone compatibility
+function nextWithHaptic(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    vibrate();
+    goToNext();
+}
+
+// Music toggle with iPhone audio fixes
+let musicPlaying = false;
+let musicInitialized = false;
+const music = document.getElementById("music");
+const musicToggle = document.getElementById('musicToggle');
+
+function initMusic() {
+    if (musicInitialized) return;
+    musicInitialized = true;
+    
+    music.volume = 0.5;
+    music.load();
+    
+    // Try to play on user interaction
+    const tryPlay = () => {
+        music.play().then(() => {
+            musicPlaying = true;
+            if (musicToggle) musicToggle.innerHTML = '🔊 Music On';
+        }).catch(() => {
+            musicPlaying = false;
+            if (musicToggle) musicToggle.innerHTML = '🔇 Music Off';
+        });
+        document.removeEventListener('click', tryPlay);
+        document.removeEventListener('touchstart', tryPlay);
+    };
+    
+    document.addEventListener('click', tryPlay);
+    document.addEventListener('touchstart', tryPlay);
+}
+
+if (musicToggle) {
+    musicToggle.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (musicPlaying) {
+            music.pause();
+            musicToggle.innerHTML = '🔇 Music Off';
+            musicPlaying = false;
+        } else {
+            music.play().catch(() => {
+                initMusic();
+            });
+            musicToggle.innerHTML = '🔊 Music On';
+            musicPlaying = true;
+        }
+    });
+}
+
+// Initialize music after loader
+setTimeout(initMusic, 1000);
+
+// Secret click area
+const secretArea = document.getElementById('secretArea');
+if (secretArea) {
+    secretArea.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert("💖 You found my secret! I love you more than words can ever express! You are my everything, my sunshine, my home. Forever and always, Hrushi 💖");
+        
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerText = "💖";
+                heart.style.left = Math.random() * 100 + "%";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }, i * 50);
+        }
+    });
+}
+
+// Floating elements
+setInterval(() => {
+    const elements = ['⭐', '✨', '💫', '🌟', '💕', 'Isha'];
+    const randomElement = elements[Math.floor(Math.random() * elements.length)];
+    let floatingDiv = document.createElement("div");
+    floatingDiv.className = randomElement === 'Isha' ? 'heart' : (randomElement === '⭐' || randomElement === '🌟' ? 'star-element' : 'sparkle');
+    floatingDiv.innerText = randomElement;
+    floatingDiv.style.left = Math.random() * 100 + "%";
+    floatingDiv.style.fontSize = (Math.random() * 20 + 10) + "px";
+    floatingDiv.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(floatingDiv);
+    setTimeout(() => floatingDiv.remove(), 5000);
+}, 800);
+
+// ========== INFINITE SCROLL REASONS TO LOVE YOU ==========
+const reasons = [
+    "💖 Your smile lights up my whole world",
+    "💕 You understand me without me saying a word",
+    "💗 Your laugh is my favorite sound on earth",
+    "💓 You make me want to be a better man",
+    "💝 The way you look at me makes my heart melt",
+    "💖 You're beautiful inside and out",
+    "💕 You support my dreams no matter what",
+    "💗 You forgive me when I mess up",
+    "💓 You're my peace in a chaotic world",
+    "💝 You love me even with all my flaws",
+    "💖 You make ordinary days feel special",
+    "💕 Your hugs feel like home",
+    "💗 You believe in me when I don't believe in myself",
+    "💓 You're the first person I want to tell everything to",
+    "💝 You make my heart skip a beat every time",
+    "💖 You're my favorite person to do nothing with",
+    "💕 You make me feel truly seen and heard",
+    "💗 You're my best friend and my lover",
+    "💓 You make me laugh until I can't breathe",
+    "💝 You're the best thing that ever happened to me",
+    "💖 Your kindness inspires me daily",
+    "💕 You're my favorite notification",
+    "💗 You make my world brighter",
+    "💓 I fall in love with you more each day",
+    "💝 You're my happily ever after",
+    "💖 The way you say my name",
+    "💕 Your cute little habits",
+    "💗 The way you care about everyone",
+    "💓 Your strength when things get hard",
+    "💝 Your beautiful soul",
+    "💖 The way you dance when you're happy",
+    "💕 Your silly faces",
+    "💗 The way you get excited about small things",
+    "💓 Your intelligence and wit",
+    "💝 The way you make everyone around you happier",
+    "💖 The way you scrunch your nose when you laugh",
+    "💕 Your morning voice is my favorite alarm",
+    "💗 You always know how to cheer me up",
+    "💓 You're my home no matter where we are",
+    "💝 You make me feel like the luckiest person alive"
+];
+
+const reasonsContainer = document.getElementById('reasonsList');
+let currentReasonIndex = 0;
+const BATCH_SIZE = 15;
+let isLoading = false;
+
+function loadMoreReasons() {
+    if (isLoading) return;
+    isLoading = true;
+    
+    for (let i = 0; i < BATCH_SIZE; i++) {
+        const div = document.createElement('div');
+        div.className = 'reason-item';
+        div.innerHTML = reasons[currentReasonIndex % reasons.length];
+        reasonsContainer.appendChild(div);
+        currentReasonIndex++;
+    }
+    isLoading = false;
+}
+
+if (reasonsContainer) {
+    reasonsContainer.innerHTML = '';
+    currentReasonIndex = 0;
+    loadMoreReasons();
+    
+    reasonsContainer.addEventListener('scroll', function() {
+        if (reasonsContainer.scrollTop + reasonsContainer.clientHeight >= reasonsContainer.scrollHeight - 100) {
+            loadMoreReasons();
+        }
+    });
+}
+
+// Customizable Message - No saved data
+const saveMessageBtn = document.getElementById('saveMessageBtn');
+const userMessage = document.getElementById('userMessage');
+const savedMessageDisplay = document.getElementById('savedMessageDisplay');
+
+if (saveMessageBtn) {
+    saveMessageBtn.addEventListener('click', () => {
+        const message = userMessage.value.trim();
+        if (message) {
+            savedMessageDisplay.innerHTML = `💖 Your message has been saved for this session! 💖<br>"${message}"<br><br>I will treasure this always, my love. 💕`;
+            savedMessageDisplay.style.display = 'block';
+            vibrate();
+            userMessage.value = '';
+        } else {
+            alert('Please write something from your heart 💕');
+        }
+    });
+}
+
+// Love Certificate with Signatures
+const certificateDate = document.getElementById('certificateDate');
+if (certificateDate) {
+    certificateDate.innerText = new Date().toLocaleDateString();
+}
+
+// Signature canvases
+const hrushiSignCanvas = document.getElementById('hrushiSign');
+const ishaSignCanvas = document.getElementById('ishaSign');
+
+function initSignatureCanvas(canvas, isHrushi) {
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = '#c62828';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    
+    if (isHrushi) {
+        ctx.font = '24px "Brush Script MT", cursive';
+        ctx.fillStyle = '#c62828';
+        ctx.fillText('Hrushi ❤️', 10, 35);
+    }
+    
+    let drawing = false;
+    
+    const startDrawing = (e) => {
+        drawing = true;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        let clientX, clientY;
+        
+        if (e.touches) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+        
+        const x = (clientX - rect.left) * scaleX;
+        const y = (clientY - rect.top) * scaleY;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+    };
+    
+    const draw = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        let clientX, clientY;
+        
+        if (e.touches) {
+            clientX = e.touches[0].clientX;
+            clientY = e.touches[0].clientY;
+        } else {
+            clientX = e.clientX;
+            clientY = e.clientY;
+        }
+        
+        const x = (clientX - rect.left) * scaleX;
+        const y = (clientY - rect.top) * scaleY;
+        ctx.lineTo(x, y);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+    };
+    
+    const stopDrawing = () => {
+        drawing = false;
+        ctx.beginPath();
+    };
+    
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseleave', stopDrawing);
+    canvas.addEventListener('touchstart', startDrawing);
+    canvas.addEventListener('touchmove', draw);
+    canvas.addEventListener('touchend', stopDrawing);
+}
+
+if (hrushiSignCanvas) initSignatureCanvas(hrushiSignCanvas, true);
+if (ishaSignCanvas) initSignatureCanvas(ishaSignCanvas, false);
+
+// Clear signature buttons
+const clearHrushiSign = document.getElementById('clearHrushiSign');
+const clearIshaSign = document.getElementById('clearIshaSign');
+
+if (clearHrushiSign) {
+    clearHrushiSign.addEventListener('click', () => {
+        const ctx = hrushiSignCanvas.getContext('2d');
+        ctx.clearRect(0, 0, hrushiSignCanvas.width, hrushiSignCanvas.height);
+        ctx.fillStyle = '#c62828';
+        ctx.font = '24px "Brush Script MT", cursive';
+        ctx.fillText('Hrushi ❤️', 10, 35);
+        vibrate();
+    });
+}
+
+if (clearIshaSign) {
+    clearIshaSign.addEventListener('click', () => {
+        const ctx = ishaSignCanvas.getContext('2d');
+        ctx.clearRect(0, 0, ishaSignCanvas.width, ishaSignCanvas.height);
+        vibrate();
+    });
+}
+
+const confirmCertificateBtn = document.getElementById('confirmCertificateBtn');
+const certificateConfirmMessage = document.getElementById('certificateConfirmMessage');
+
+if (confirmCertificateBtn) {
+    confirmCertificateBtn.addEventListener('click', () => {
+        certificateConfirmMessage.innerHTML = '💖💖💖 OUR PROMISE IS SEALED FOREVER! I WILL NEVER LEAVE YOU! 💖💖💖';
+        certificateConfirmMessage.style.color = '#c62828';
+        vibrate();
+        
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerText = "💖";
+                heart.style.left = Math.random() * 100 + "%";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }, i * 50);
+        }
+    });
+}
+
+// LOVE METER FEATURE
+const showLoveBtn = document.getElementById('showLoveBtn');
+const loveMeterFill = document.getElementById('loveMeterFill');
+const loveMeterValue = document.getElementById('loveMeterValue');
+
+if (showLoveBtn) {
+    showLoveBtn.addEventListener('click', () => {
+        let percent = 0;
+        const targetPercent = 1000;
+        const interval = setInterval(() => {
+            percent += 10;
+            if (percent >= targetPercent) {
+                percent = targetPercent;
+                clearInterval(interval);
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        let heart = document.createElement("div");
+                        heart.className = "heart";
+                        heart.innerText = "💕";
+                        heart.style.left = Math.random() * 100 + "%";
+                        document.body.appendChild(heart);
+                        setTimeout(() => heart.remove(), 3000);
+                    }, i * 100);
+                }
+            }
+            const displayPercent = Math.min(percent, 100);
+            loveMeterFill.style.width = displayPercent + '%';
+            loveMeterValue.innerText = percent + '%';
+            vibrate();
+        }, 20);
+    });
+}
+
+// ========== CANDLE BLOW FEATURE ==========
+const candleDiv = document.getElementById('candle');
+const flame = document.getElementById('flame');
+const candleMessageElem = document.getElementById('candleMessage');
+const blowButton = document.getElementById('blowBtn');
+const birthdayPopupDiv = document.getElementById('birthdayPopup');
+const candleContinueBtn = document.getElementById('candleContinueBtn');
+let isCandleBlown = false;
+
+function closeBirthdayPopup() {
+    if (birthdayPopupDiv) birthdayPopupDiv.style.display = 'none';
+    if (candleContinueBtn) candleContinueBtn.style.display = 'inline-block';
+}
+
+function createSmokeEffect() {
+    const container = document.querySelector('.candle-container');
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+            const smokeDiv = document.createElement('div');
+            smokeDiv.className = 'smoke';
+            smokeDiv.innerHTML = '💨';
+            smokeDiv.style.left = (Math.random() * 60 + 20) + '%';
+            smokeDiv.style.top = '40%';
+            if (container) container.appendChild(smokeDiv);
+            setTimeout(() => smokeDiv.remove(), 1000);
+        }, i * 100);
+    }
+}
+
+function blowCandle() {
+    if (isCandleBlown) return;
+    isCandleBlown = true;
+    
+    if (flame) flame.style.display = 'none';
+    createSmokeEffect();
+    
+    const candleBody = document.querySelector('.candle-body');
+    if (candleBody) candleBody.innerHTML = '🕯️💨';
+    
+    if (candleMessageElem) {
+        candleMessageElem.innerHTML = '🎉✨ YOU BLEW THE CANDLE! ✨🎉';
+        candleMessageElem.style.color = '#ff69b4';
+        candleMessageElem.style.fontSize = '18px';
+    }
+    
+    vibrate();
+    
+    setTimeout(() => {
+        if (birthdayPopupDiv) birthdayPopupDiv.style.display = 'flex';
+    }, 500);
+    
+    for (let i = 0; i < 100; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.innerHTML = ['🎉', '🎊', '✨', '💖', '🎂'][Math.floor(Math.random() * 5)];
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.top = '-20px';
+            confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            confetti.style.animation = 'floatUp 2s linear forwards';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 2000);
+        }, i * 30);
+    }
+}
+
+if (candleDiv) {
+    candleDiv.addEventListener('click', blowCandle);
+}
+
+if (blowButton) {
+    blowButton.addEventListener('click', blowCandle);
+}
+
+// PHOTO BOOTH FEATURE
+const video = document.getElementById('video');
+const takePhotoBtn = document.getElementById('takePhotoBtn');
+const photoCanvas = document.getElementById('photoCanvas');
+const capturedPhoto = document.getElementById('capturedPhoto');
+const photoMessage = document.getElementById('photoMessage');
+
+if (video && takePhotoBtn) {
+    navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+            video.srcObject = stream;
+        })
+        .catch(err => {
+            console.log("Camera not available");
+            if (photoMessage) photoMessage.innerText = "Camera not available, but you're still beautiful! 💕";
+        });
+    
+    takePhotoBtn.addEventListener('click', () => {
+        const context = photoCanvas.getContext('2d');
+        photoCanvas.width = video.videoWidth;
+        photoCanvas.height = video.videoHeight;
+        context.drawImage(video, 0, 0, photoCanvas.width, photoCanvas.height);
+        
+        context.strokeStyle = '#ff69b4';
+        context.lineWidth = 10;
+        context.strokeRect(0, 0, photoCanvas.width, photoCanvas.height);
+        context.fillStyle = 'rgba(255,105,180,0.3)';
+        context.fillRect(0, 0, photoCanvas.width, photoCanvas.height);
+        context.font = '20px Poppins';
+        context.fillStyle = '#ff69b4';
+        context.fillText('❤️ Hrushi + Isha ❤️', 20, 40);
+        
+        capturedPhoto.src = photoCanvas.toDataURL();
+        capturedPhoto.style.display = 'inline-block';
+        if (photoMessage) photoMessage.innerHTML = '📸 Beautiful! This moment is saved in my heart forever! 💕';
+        vibrate();
+        
+        setTimeout(() => {
+            if (photoMessage) photoMessage.innerHTML = '';
+        }, 3000);
+    });
+}
+
+// Share Button
+const shareResultBtn = document.getElementById('shareResultBtn');
+if (shareResultBtn) {
+    shareResultBtn.addEventListener('click', () => {
+        const shareText = "💍 I just got proposed to by the love of my life, Hrushi! He made me the most beautiful website and promised to love me forever! I said YES! 💍❤️ #Engaged #LoveOfMyLife";
+        
+        if (navigator.share) {
+            navigator.share({
+                title: 'I Got Proposed To! 💍',
+                text: shareText,
+                url: window.location.href
+            }).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(shareText);
+            alert('📋 Love story copied! Share it with the world! 💕');
+        }
+        vibrate();
+    });
+}
+
+// Confetti effect
+function startConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    canvas.style.display = 'block';
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    
+    let particles = [];
+    for (let i = 0; i < 150; i++) {
+        particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            size: Math.random() * 8 + 4,
+            color: `hsl(${Math.random() * 360}, 100%, 60%)`,
+            speedX: (Math.random() - 0.5) * 3,
+            speedY: Math.random() * 5 + 3,
+            rotation: Math.random() * 360
+        });
+    }
+    
+    function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+        
+        for (let p of particles) {
+            if (p.y < canvas.height + 50) {
+                active = true;
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.rotation += 5;
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation * Math.PI / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctx.restore();
+            }
+        }
+        
+        if (active) {
+            requestAnimationFrame(animateConfetti);
+        } else {
+            canvas.style.display = 'none';
+        }
+    }
+    
+    animateConfetti();
+    setTimeout(() => {
+        canvas.style.display = 'none';
+    }, 5000);
+}
+
+setTimeout(() => {
+    loader.style.display = "none";
+    intro.classList.add("show");
+    setTimeout(() => intro.style.display = "none", 2000);
+}, 2000);
+
+function startExperience() {
+    if (!musicPlaying) {
+        music.play().catch(() => {});
+        musicPlaying = true;
+        if (musicToggle) musicToggle.innerHTML = '🔊 Music On';
+    }
+    goToNext();
+}
+
+function goToNext() {
+    const nextSection = document.getElementById("p" + current);
+    if (nextSection) nextSection.classList.remove("active");
+    current++;
+    const newSection = document.getElementById("p" + current);
+    if (newSection) newSection.classList.add("active");
+    updateProgressBar();
+    if (current == 6) { setTimeout(() => goToNext(), 2000); }
+}
+
+let voice = document.getElementById("voiceMsg");
+if (voice) {
+    voice.onplay = () => music.pause();
+    voice.onended = () => {
+        if (musicPlaying) {
+            music.play().catch(() => {});
+        }
+    };
+}
+
+// Image slideshow
+let imgs = ["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg", "photo7.jpg", "photo8.jpg", "photo9.jpg", "photo10.jpg"];
+let captions = [
+    "The day everything started ❤️",
+    "The moment I knew I love you 😍",
+    "This smile = my weakness 🥰",
+    "Every moment with you feels special 💖",
+    "My favorite person in the world 🌍❤️",
+    "The reason behind my smile 😊",
+    "My peace, my happiness 🫶",
+    "Forever my love ❤️",
+    "My always and forever 💞",
+    "The love of my life ❤️"
+];
+
+let slideIndex = 0;
+let slideInterval = null;
+let slide = document.getElementById("slide");
+let caption = document.getElementById("caption");
+
+function updateSlide(index) {
+    if (slide && caption && imgs[index] && captions[index]) {
+        slide.src = imgs[index];
+        caption.innerText = captions[index];
+    }
+}
+
+function startSlideshow() {
+    if (slideInterval) clearInterval(slideInterval);
+    slideInterval = setInterval(() => {
+        if (current === 2) {
+            slideIndex = (slideIndex + 1) % imgs.length;
+            updateSlide(slideIndex);
+        } else {
+            if (slideInterval) clearInterval(slideInterval);
+            slideInterval = null;
+        }
+    }, 2500);
+}
+
+window.goToNext = goToNext;
+
+const originalGoToNext = goToNext;
+window.goToNext = function() {
+    let oldCurrent = current;
+    originalGoToNext();
+    if (current === 2 && oldCurrent !== 2) {
+        slideIndex = 0;
+        updateSlide(slideIndex);
+        if (slideInterval) clearInterval(slideInterval);
+        startSlideshow();
+    }
+    if (oldCurrent === 2 && current !== 2) {
+        if (slideInterval) {
+            clearInterval(slideInterval);
+            slideInterval = null;
+        }
+    }
+};
+
+window.startExperience = function() {
+    if (!musicPlaying) {
+        music.play().catch(() => {});
+        musicPlaying = true;
+        if (musicToggle) musicToggle.innerHTML = '🔊 Music On';
+    }
+    document.getElementById("p1").classList.remove("active");
+    current = 2;
+    document.getElementById("p2").classList.add("active");
+    updateProgressBar();
+    slideIndex = 0;
+    updateSlide(slideIndex);
+    if (slideInterval) clearInterval(slideInterval);
+    startSlideshow();
+    window._p9Entered = false;
+    qIndex = 0;
+    if (qText) qText.innerText = questions[0];
+    resetDynamicQuestionSection();
+};
+
+if (slide && caption && imgs.length) {
+    slideIndex = 0;
+    updateSlide(0);
+}
+
+// Yes/No button logic
+function convertNoToYes(noBtn, targetNextFunction) {
+    if (!noBtn) return;
+    noBtn.innerText = "Yes ❤️";
+    noBtn.classList.remove("noBtn");
+    noBtn.classList.add("yesBtn");
+    noBtn.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        vibrate();
+        if (targetNextFunction === 'nextQuestion') {
+            nextQuestion();
+        } else {
+            goToNext();
+        }
+    };
+}
+
+const no1 = document.getElementById("no1");
+const no2 = document.getElementById("no2");
+const noFinal = document.getElementById("noFinal");
+const noQ = document.getElementById("noQ");
+const yesQ = document.getElementById("yesQ");
+
+if (no1) {
+    no1.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (no1.innerText.includes("No")) {
+            convertNoToYes(no1, 'goToNext');
+        }
+    };
+}
+if (no2) {
+    no2.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (no2.innerText.includes("No")) {
+            convertNoToYes(no2, 'goToNext');
+        }
+    };
+}
+if (noFinal) {
+    noFinal.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (noFinal.innerText.includes("No")) {
+            convertNoToYes(noFinal, 'goToNext');
+        }
+    };
+}
+if (noQ) {
+    noQ.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (noQ.innerText.includes("No")) {
+            convertNoToYes(noQ, 'nextQuestion');
+        }
+    };
+}
+if (yesQ) {
+    yesQ.onclick = function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        vibrate();
+        nextQuestion();
+    };
+}
+
+let isMobile = /Mobi|Android/i.test(navigator.userAgent);
+function move(btn) {
+    if (btn && btn.innerText.includes("No")) {
+        btn.style.position = "absolute";
+        btn.style.top = Math.random() * 80 + "%";
+        btn.style.left = Math.random() * 80 + "%";
+    }
+}
+
+if (!isMobile) {
+    if (no1) no1.onmouseover = () => { if (no1.innerText.includes("No")) move(no1); };
+    if (no2) no2.onmouseover = () => { if (no2.innerText.includes("No")) move(no2); };
+    if (noFinal) noFinal.onmouseover = () => { if (noFinal.innerText.includes("No")) move(noFinal); };
+    if (noQ) noQ.onmouseover = () => { if (noQ.innerText.includes("No")) move(noQ); };
+}
+
+let questions = [
+    "Will you come with me on a world tour? 🌍",
+    "Will you be mere dosto ki bhabhi? 😏",
+    "Will you be mere ghar ki laxmi? ❤️",
+    "Will you be mere maa aur papa ki bahu? 🏡",
+    "Will you always stay with me? 💖",
+    "Will you forgive me if I say anything in anger even if I didn't mean it? 🥺",
+    "Will you be my forever partner? 💍",
+    "Will you handle my drama and still love me? 😜",
+    "Will you cuddle with me forever? 🥰",
+    "Will you be my 3am call person? 📞❤️",
+    "Will you laugh at my stupid jokes? 😂",
+    "Will you choose me again and again? 💞",
+    "Will you love me even when I annoy you? 😏❤️"
+];
+
+let qIndex = 0;
+let qText = document.getElementById("qText");
+if (qText) qText.innerText = questions[0];
+
+function resetDynamicQuestionSection() {
+    if (noQ) {
+        noQ.innerText = "No 😜";
+        noQ.classList.remove("yesBtn");
+        noQ.classList.add("noBtn");
+        noQ.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if (noQ.innerText.includes("No")) {
+                convertNoToYes(noQ, 'nextQuestion');
+            }
+        };
+        if (!isMobile && noQ) {
+            noQ.onmouseover = () => { if (noQ.innerText.includes("No")) move(noQ); };
+        }
+    }
+    if (yesQ) {
+        yesQ.innerText = "Yes ❤️";
+        yesQ.classList.add("yesBtn");
+        yesQ.onclick = function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            vibrate();
+            nextQuestion();
+        };
+    }
+}
+
+const superNext = window.goToNext;
+window.goToNext = function() {
+    let oldSection = current;
+    superNext();
+    if (current === 9 && oldSection !== 9) {
+        if (typeof window._p9Entered === 'undefined') {
+            qIndex = 0;
+            if (qText) qText.innerText = questions[0];
+            window._p9Entered = true;
+        } else {
+            if (qText && questions[qIndex]) qText.innerText = questions[qIndex];
+        }
+        resetDynamicQuestionSection();
+    }
+};
+
+function nextQuestion() {
+    if (qIndex + 1 < questions.length) {
+        qIndex++;
+        if (qText) qText.innerText = questions[qIndex];
+        if (noQ) {
+            noQ.innerText = "No 😜";
+            noQ.classList.remove("yesBtn");
+            noQ.classList.add("noBtn");
+            noQ.onclick = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (noQ.innerText.includes("No")) {
+                    convertNoToYes(noQ, 'nextQuestion');
+                }
+            };
+            if (!isMobile) {
+                noQ.onmouseover = () => { if (noQ.innerText.includes("No")) move(noQ); };
+            }
+        }
+        if (yesQ) {
+            yesQ.innerText = "Yes ❤️";
+            yesQ.onclick = function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                vibrate();
+                nextQuestion();
+            };
+        }
+    } else {
+        goToNext();
+    }
+}
+
+resetDynamicQuestionSection();
+
+function openCurtain() {
+    alert("Loading my heart... ❤️");
+    let curtainDiv = document.getElementById("curtain");
+    curtainDiv.style.display = "block";
+    setTimeout(() => {
+        curtainDiv.classList.add("open");
+        startLetter();
+    }, 1500);
+}
+
+let text = `My dearest Isha, from the very moment our paths first crossed, my world transformed into something infinitely more beautiful, and I want you to know that you are the greatest blessing I have ever received. Thank you for being my constant support, my peace, and my home; your presence in my life has given me a strength and happiness I never knew possible, and I am endlessly grateful for every smile, every hug, and every quiet moment we share. 
+
+I promise you right here and now that from the day we met until the very last breath I take, I will love you with everything I am, and my heart will never belong to anyone else, because you are the only one who truly understands the language of my soul. You are my soulmate and my forever, the person I want to grow old with, and the one I want to share every sunset and every success with as we build a life full of laughter and dreams. 
+
+I can say with absolute certainty that there is only one other girl I will ever love in this lifetime, and that will be our little "mini version"—a daughter who looks just like you, carries your beautiful spirit, and has that same spark in her eyes that made me fall for you. 
+
+You make me the luckiest person alive, a better man just by being in my life, and I will spend every single day of my existence making sure you feel as special, cherished, and adored as you truly are, because a love like ours is a once-in-a-lifetime miracle that I will protect forever.`;
+
+let li = 0;
+let letterP = document.getElementById("letter");
+
+function startLetter() {
+    if (letterP) {
+        letterP.innerHTML = "";
+        li = 0;
+        typeLetter();
+    }
+}
+
+function typeLetter() {
+    if (li < text.length && letterP) {
+        letterP.innerHTML += text.charAt(li);
+        li++;
+        setTimeout(typeLetter, 15);
+    } else {
+        let btn = document.getElementById("letterNext");
+        if (btn) {
+            btn.style.display = "inline-block";
+        }
+    }
+}
+
+// Double tap secret
+document.body.addEventListener("dblclick", () => {
+    vibrate();
+    alert("I love you more than you can ever imagine ❤️");
+});
+
+// Open When Letters
+const envelopes = document.querySelectorAll('.envelope');
+const envelopeMessageDiv = document.getElementById('envelopeMessage');
+
+envelopes.forEach(envelope => {
+    envelope.addEventListener('click', () => {
+        const message = envelope.getAttribute('data-message');
+        envelopeMessageDiv.innerHTML = message;
+        envelopeMessageDiv.style.display = 'block';
+        envelope.style.opacity = '0.7';
+        vibrate();
+        setTimeout(() => {
+            envelopeMessageDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+    });
+});
+
+// Fortune Cookie
+const fortuneMessages = [
+    "💕 You will receive a surprise gift from Hrushi very soon!",
+    "💖 Someone who loves you more than words can say is thinking of you right now!",
+    "✨ A beautiful future awaits you with the love of your life!",
+    "🌸 Your smile has the power to make someone's entire day!",
+    "💍 I see a diamond ring in your future... very soon!",
+    "🌟 You are about to experience the greatest love story ever told!",
+    "💗 Today, someone is grateful to have you in their life!",
+    "🎁 A special surprise is coming your way!",
+    "💞 Your love will grow stronger with each passing day!",
+    "🕯️ Make a wish - it will come true sooner than you think!"
+];
+
+const fortuneCookie = document.getElementById('fortuneCookie');
+const fortuneMessageDiv = document.getElementById('fortuneMessage');
+let fortuneIndex = 0;
+
+if (fortuneCookie) {
+    fortuneCookie.addEventListener('click', () => {
+        const message = fortuneMessages[fortuneIndex % fortuneMessages.length];
+        fortuneMessageDiv.innerHTML = `🥠 "${message}" 🥠<br><br>💖 Love, Hrushi 💖`;
+        fortuneMessageDiv.style.display = 'block';
+        fortuneIndex++;
+        vibrate();
+        fortuneCookie.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            fortuneCookie.style.transform = 'scale(1)';
+        }, 200);
+    });
+}
+
+// Digital Promise Ring
+const dragRing = document.getElementById('dragRing');
+const fingerArea = document.getElementById('fingerArea');
+const certificateDiv = document.getElementById('certificate');
+let ringPlaced = false;
+
+if (dragRing) {
+    dragRing.addEventListener('dragstart', (e) => {
+        if (ringPlaced) {
+            e.preventDefault();
+            return false;
+        }
+        e.dataTransfer.setData('text/plain', 'ring');
+        dragRing.style.opacity = '0.5';
+    });
+
+    dragRing.addEventListener('dragend', (e) => {
+        dragRing.style.opacity = '1';
+    });
+}
+
+if (fingerArea) {
+    fingerArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+    });
+
+    fingerArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (ringPlaced) return;
+        
+        ringPlaced = true;
+        if (dragRing) dragRing.style.display = 'none';
+        fingerArea.innerHTML = '💍💍';
+        fingerArea.style.fontSize = '40px';
+        
+        if (certificateDiv) {
+            certificateDiv.innerHTML = `
+                <h3>💎 FOREVER ENGAGED 💎</h3>
+                <p>This certifies that Isha has officially</p>
+                <p>captured Hrushi's heart for eternity!</p>
+                <p>📅 ${new Date().toLocaleDateString()}</p>
+                <p>💖 Signed with love: Hrushi 💖</p>
+            `;
+            certificateDiv.style.display = 'block';
+        }
+        vibrate();
+        
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                let heart = document.createElement("div");
+                heart.className = "heart";
+                heart.innerText = "💍";
+                heart.style.left = Math.random() * 100 + "%";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }, i * 100);
+        }
+    });
+}
+
+// Star Rating
+const stars = document.querySelectorAll('.star');
+const ratingMessageElem = document.getElementById('ratingMessage');
+const shareResultBtnElem = document.getElementById('shareResultBtn');
+
+stars.forEach(star => {
+    star.addEventListener('click', () => {
+        const rating = parseInt(star.dataset.rating);
+        stars.forEach(s => s.classList.remove('active'));
+        for (let i = 0; i < rating; i++) {
+            stars[i].classList.add('active');
+        }
+        vibrate();
+        
+        const messages = {
+            1: "😢 Oh no! I'll try harder to make you happy! I love you!",
+            2: "🙁 I'll do better, I promise! You mean everything to me!",
+            3: "😊 Happy you're enjoying it! I love you so much!",
+            4: "🥰 So glad you like it! You make my life complete!",
+            5: "💖💖💖 YOU MADE MY DAY! I LOVE YOU MORE THAN ANYTHING IN THIS UNIVERSE! FOREVER YOURS, HRUSHI! 💖💖💖"
+        };
+        ratingMessageElem.innerText = messages[rating];
+        
+        if (rating === 5 && shareResultBtnElem) {
+            shareResultBtnElem.style.display = 'inline-block';
+        }
+    });
+});
+
+function finalYes() {
+    let canvasFw = document.getElementById("fireworks");
+    canvasFw.style.display = "block";
+    let ctx = canvasFw.getContext("2d");
+    canvasFw.width = window.innerWidth;
+    canvasFw.height = window.innerHeight;
+    let particles = [];
+    
+    function createFirework() {
+        for (let i = 0; i < 60; i++) {
+            particles.push({
+                x: Math.random() * canvasFw.width,
+                y: Math.random() * canvasFw.height / 2,
+                dx: (Math.random() - 0.5) * 8,
+                dy: (Math.random() - 0.5) * 8,
+                life: 100
+            });
+        }
+    }
+    
+    function animate() {
+        ctx.clearRect(0, 0, canvasFw.width, canvasFw.height);
+        if (Math.random() < 0.1) createFirework();
+        particles.forEach((p, i) => {
+            p.x += p.dx;
+            p.y += p.dy;
+            p.life--;
+            ctx.fillStyle = "pink";
+            ctx.fillRect(p.x, p.y, 3, 3);
+            if (p.life <= 0) particles.splice(i, 1);
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+    alert("You just made me the happiest man alive ❤️");
+    vibrate();
+    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+
+let finalNoBtn = document.getElementById("finalNo");
+if (finalNoBtn) {
+    finalNoBtn.onmouseover = () => move(finalNoBtn);
+    finalNoBtn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        finalNoBtn.innerText = "Yes ❤️";
+        finalNoBtn.classList.remove("noBtn");
+        finalNoBtn.classList.add("yesBtn");
+        finalNoBtn.onclick = finalYes;
+    };
+}
+
+// Navigation with all sections (game removed)
+window.goToNext = function() {
+    let old = current;
+    const oldSection = document.getElementById("p" + current);
+    if (oldSection) oldSection.classList.remove("active");
+    
+    const sectionFlow = {
+        9: 31, 31: 22, 22: 23, 23: 24, 24: 25, 25: 26, 26: 27, 27: 28, 28: 29, 29: 10,
+        10: 11, 11: 30, 30: 14
+    };
+    
+    if (sectionFlow[old]) {
+        current = sectionFlow[old];
+    } else {
+        current++;
+    }
+    
+    const newSection = document.getElementById("p" + current);
+    if (newSection) newSection.classList.add("active");
+    updateProgressBar();
+    
+    if (old === 5 && current === 6) {
+        setTimeout(() => {
+            if (current === 6) window.goToNext();
+        }, 2000);
+    }
+};
+
+let startDate = new Date("2025-08-16 00:00:00");
+
+function updateLoveTime() {
+    let now = new Date();
+    let diff = now - startDate;
+    let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    let minutes = Math.floor((diff / (1000 * 60)) % 60);
+    let seconds = Math.floor((diff / 1000) % 60);
+    let el = document.getElementById("timeTogether");
+    if (el) {
+        el.innerText = `We've been together for ${days} days ${hours} hrs ${minutes} min ${seconds} sec ❤️`;
+    }
+}
+
+setInterval(updateLoveTime, 1000);
+updateLoveTime();
+
+// Custom 404 page handler
+window.addEventListener('error', function(e) {
+    if (e.message && e.message.includes('404') || (e.target && e.target.tagName === 'IMG' && !e.target.complete)) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-404';
+        errorDiv.innerHTML = `
+            <h1>💖 You Can't Get Lost From My Love 💖</h1>
+            <p>Even if this page is lost, my love for you never will be!</p>
+            <p>❤️ Hrushi ❤️</p>
+        `;
+        document.body.appendChild(errorDiv);
+        setTimeout(() => errorDiv.remove(), 5000);
+    }
+}, true);
+
+updateProgressBar();
+
+// Floating elements continued
+setInterval(() => {
+    const names = ['Isha', '❤️', '💕', 'I Love You'];
+    const randomName = names[Math.floor(Math.random() * names.length)];
+    let floatingDiv = document.createElement("div");
+    floatingDiv.className = 'heart';
+    floatingDiv.innerText = randomName;
+    floatingDiv.style.left = Math.random() * 100 + "%";
+    floatingDiv.style.fontSize = (Math.random() * 16 + 12) + "px";
+    floatingDiv.style.animationDuration = (Math.random() * 4 + 3) + "s";
+    document.body.appendChild(floatingDiv);
+    setTimeout(() => floatingDiv.remove(), 5000);
+}, 1500);
+</script>
+</body>
+</html>
